@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.cardforge",
+  "appName": "CardForge",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
