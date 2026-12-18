@@ -14,3 +14,5 @@
 - ASC: no record created; queued behind the ASC declarations gate.
 
 - **2026-12-18 update:** ORDER THE PRINTED DECK hand-off added to the web core (Bridge.openUrl added on Android; iOS plugin already exposes openUrl) and the app repriced FREE per Jim's pricing ruling; core re-synced byte-identical, new CI run follows this push.
+
+- **CI after 2026-12-18 pricing-ruling resync:** run 50357804655 — **completed / SUCCESS** (GitHub Actions API read-back 2026-12-18).
