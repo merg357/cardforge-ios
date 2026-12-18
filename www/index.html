@@ -152,7 +152,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px;}
     <button class="btn" id="btnExpB">Save Back PNG</button>
     <button class="btn" id="btnDup">Duplicate</button>
     <button class="btn danger" id="btnDel">Delete</button>
+    <button class="btn" id="btnOrder" style="grid-column:1/-1">Order the Printed Deck</button>
   </div>
+  <div class="note">Want the real deck in hand? “Order the Printed Deck” opens the 1st Responder Cards store in your browser, where printed decks are ordered. CardForge itself sells nothing and takes no payment — design here for free, order the physical deck through the store.</div>
   <div class="note">Exports render at 1500×2100 — sharp enough to print at home at real trading-card size (2.5″ × 3.5″).</div>
 </section>
 
@@ -733,6 +735,11 @@ function dlFallback(cv, name){
 document.getElementById("btnExpF").addEventListener("click", () => exportSide("front", false));
 document.getElementById("btnExpB").addEventListener("click", () => exportSide("back", false));
 document.getElementById("btnShare").addEventListener("click", () => exportSide("front", true));
+document.getElementById("btnOrder").addEventListener("click", () => {
+  const url = "https://1strespondercards.com/";
+  if (window.AndroidBridge && AndroidBridge.openUrl) AndroidBridge.openUrl(url);
+  else window.open(url, "_blank");
+});
 document.getElementById("btnEdit").addEventListener("click", () => { const c = curCard(); if (c) openEditor(c, "card"); });
 document.getElementById("btnDup").addEventListener("click", () => {
   const cards = loadCards(); const c = curCard(); if (!c) return;
